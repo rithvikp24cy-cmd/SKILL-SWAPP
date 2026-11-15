@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillSwap | Premium Knowledge Exchange Platform</title>
+    <meta name="description" content="Exchange your skills and learn from others with a fully premium, animated standalone interface.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- SVG Gradients Definitions for branding -->
+    <svg style="width:0;height:0;position:absolute;" aria-hidden="true" focusable="false">
+        <linearGradient id="brand-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#6366f1" />
+            <stop offset="100%" stop-color="#06b6d4" />
+        </linearGradient>
+    </svg>
+
+    <!-- Background decorative blobs -->
+    <div class="bg-decorations">
+        <div class="decor-blob blob-purple"></div>
+        <div class="decor-blob blob-cyan"></div>
+        <div class="decor-blob blob-pink"></div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- App Header -->
+    <header class="app-header glass" id="appHeader">
+        <a href="#" class="brand" id="brandLink">
+            <svg class="brand-logo-svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 6H3a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2z"></path>
+                <path d="M23 9l-4 3 4 3V9z"></path>
+            </svg>
+            <span>SkillSwap</span>
+        </a>
+        
+        <nav class="nav-links" id="visitorNav">
+            <span class="nav-link active" data-target="home">Home</span>
+            <span class="nav-link" data-target="features">Features</span>
+            <span class="nav-link" data-target="explore-anchor">Explore Swaps</span>
+        </nav>
+
+        <div class="header-actions">
+            <!-- Guest controls -->
+            <div id="guestControls" style="display: flex; gap: 1rem;">
+                <button class="btn btn-secondary btn-sm" id="btnHeaderLogin">Sign In</button>
+                <button class="btn btn-primary btn-sm" id="btnHeaderSignup">Get Started</button>
+            </div>
+            <!-- Member controls -->
+            <div id="memberControls" style="display: none; align-items: center; gap: 1rem;">
+                <span id="headerGreeting" style="font-weight: 500; font-size: 0.95rem;"></span>
+                <div class="swap-avatar" id="headerAvatar" style="width: 36px; height: 36px; font-size: 0.9rem; cursor: pointer;">U</div>
+                <button class="btn btn-secondary btn-sm" id="btnHeaderLogout">
+                    <i data-lucide="log-out"></i> Logout
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- VIEW: VISITOR / LANDING -->
+    <div id="viewVisitor" class="view-landing">
+        <!-- Hero Section -->
+        <section class="hero" id="homeSection">
+            <div class="hero-badge">
+                <i data-lucide="sparkles" style="width: 16px; height: 16px;"></i> Learn and Teach Seamlessly
+            </div>
+            <h1>Empower Your Journey.<br>Swap Your Skills.</h1>
+            <p>Connect with a passionate community. Teach what you love, master what you want to learn next. Zero cost, purely focused on real knowledge swap.</p>
+            <div class="hero-btns">
+                <button class="btn btn-primary" id="btnHeroExplore">Explore Free Swaps</button>
+                <button class="btn btn-secondary" id="btnHeroJoin">Join SkillSwap</button>
+            </div>
+        </section>
+
+        <!-- Stats Counter Section -->
+        <section class="stats">
+            <div class="stat-card glass glass-interactive">
+                <div class="stat-number">1,500+</div>
+                <div class="stat-label">Successful Swaps</div>
+            </div>
+            <div class="stat-card glass glass-interactive">
+                <div class="stat-number">350+</div>
+                <div class="stat-label">Active Teachers</div>
+            </div>
+            <div class="stat-card glass glass-interactive">
+                <div class="stat-number">45k hrs</div>
+                <div class="stat-label">Learning Time</div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features-section" id="featuresSection">
+            <div class="section-title">
+                <h2>Designed for Collaborative Growth</h2>
+                <p>Features that make exchanging knowledge efficient and enjoyable</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card glass glass-interactive">
+                    <div class="feature-icon-box">
+                        <i data-lucide="shield-check"></i>
+                    </div>
+                    <h3>Secure & Verified</h3>
+                    <p>Every profile is verified to maintain a friendly, respectful, and expert learning environment.</p>
+                </div>
+                <div class="feature-card glass glass-interactive">
+                    <div class="feature-icon-box">
+                        <i data-lucide="message-square"></i>
+                    </div>
+                    <h3>Direct Messaging</h3>
+                    <p>Open interactive live chats immediately to coordinate swap details, schedules, and lesson channels.</p>
+                </div>
+                <div class="feature-card glass glass-interactive">
+                    <div class="feature-icon-box">
+                        <i data-lucide="zap"></i>
+                    </div>
+                    <h3>Zero Cost, Pure Gain</h3>
+                    <p>No subscriptions or transactional fees. Trade skills on a credit-based or direct-swap agreement.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- VIEW: AUTH (LOGIN & SIGNUP) -->
+    <div id="viewAuth" style="display: none;" class="auth-wrapper">
+        <div class="auth-container glass">
+            <!-- Login Form -->
+            <div id="authLoginPanel">
+                <div class="auth-header">
+                    <h2>Welcome Back</h2>
+                    <p>Don't have an account? <a href="#" id="linkToSignup">Sign Up</a></p>
+                </div>
+                <form id="formLogin" novalidate>
+                    <div class="form-group">
+                        <label class="form-label" for="loginEmail">Email Address</label>
+                        <div class="input-container">
+                            <i data-lucide="mail" class="input-icon"></i>
+                            <input class="input-control" type="email" id="loginEmail" placeholder="you@example.com" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="loginPassword">Password</label>
+                        <div class="input-container">
+                            <i data-lucide="lock" class="input-icon"></i>
+                            <input class="input-control" type="password" id="loginPassword" placeholder="••••••••" required>
+                            <button type="button" class="input-toggle-pwd" onclick="togglePasswordVisibility('loginPassword')">
+                                <i data-lucide="eye" id="loginPasswordEye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <label class="checkbox-container">
+                            <input type="checkbox" checked> Remember me
+                        </label>
+                        <a href="#" class="forgot-pwd">Forgot password?</a>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-full" style="margin-top: 0.5rem;">Sign In</button>
+                </form>
+            </div>
+
+            <!-- Signup Form -->
+            <div id="authSignupPanel" style="display: none;">
+                <div class="auth-header">
+                    <h2>Join the Network</h2>
+                    <p>Already have an account? <a href="#" id="linkToLogin">Sign In</a></p>
+                </div>
+                <form id="formSignup" novalidate>
+                    <div class="form-group">
+                        <label class="form-label" for="signupName">Full Name</label>
+                        <div class="input-container">
+                            <i data-lucide="user" class="input-icon"></i>
+                            <input class="input-control" type="text" id="signupName" placeholder="Rithvik Gowda" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="signupEmail">Email Address</label>
+                        <div class="input-container">
+                            <i data-lucide="mail" class="input-icon"></i>
+                            <input class="input-control" type="email" id="signupEmail" placeholder="rithvik@example.com" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="signupPassword">Password</label>
+                        <div class="input-container">
+                            <i data-lucide="lock" class="input-icon"></i>
+                            <input class="input-control" type="password" id="signupPassword" placeholder="Min. 8 characters" required>
+                            <button type="button" class="input-toggle-pwd" onclick="togglePasswordVisibility('signupPassword')">
+                                <i data-lucide="eye" id="signupPasswordEye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-full" style="margin-top: 1rem;">Create Account</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- VIEW: MEMBER DASHBOARD -->
+    <div id="viewDashboard" class="view-dashboard">
+        <div class="dashboard-layout">
+            <!-- Sidebar Navigation -->
+            <aside class="dashboard-sidebar">
+                <button class="sidebar-btn active" data-tab="feed">
+                    <i data-lucide="compass"></i> Explore Swaps
+                </button>
+                <button class="sidebar-btn" data-tab="post">
+                    <i data-lucide="plus-circle"></i> Create Offer
+                </button>
+                <button class="sidebar-btn" data-tab="myswaps">
+                    <i data-lucide="list"></i> My Requests
+                </button>
+                <button class="sidebar-btn" data-tab="profile">
+                    <i data-lucide="settings"></i> Profile Settings
+                </button>
+            </aside>
+
+            <!-- Dashboard Main Content Areas -->
+            <main class="dashboard-content">
+                
+                <!-- TAB: FEED -->
+                <div class="tab-panel" id="tab-feed">
+                    <div class="feed-header">
+                        <div class="search-bar">
+                            <div class="search-input-box">
+                                <i data-lucide="search"></i>
+                                <input type="text" id="feedSearch" placeholder="Search by skills, names, topics...">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category Pills -->
+                    <div class="feed-categories" id="feedCategoryContainer">
+                        <span class="category-pill active" data-category="all">All Skills</span>
+                        <span class="category-pill" data-category="tech">Development & IT</span>
+                        <span class="category-pill" data-category="design">Design & Creative</span>
+                        <span class="category-pill" data-category="languages">Languages</span>
+                        <span class="category-pill" data-category="other">Other</span>
+                    </div>
+
+                    <!-- Swaps Grid -->
+                    <div class="swaps-container" id="dashboardSwapsGrid">
+                        <!-- Dynamic content injected by app.js -->
+                    </div>
+                </div>
+
+                <!-- TAB: CREATE POST -->
+                <div class="tab-panel" id="tab-post" style="display: none;">
+                    <div class="profile-card glass">
+                        <div class="section-title" style="margin-bottom: 2rem; text-align: left;">
+                            <h2 style="font-size: 1.8rem;">Offer a Skill Swap</h2>
+                            <p>Post a request outlining your expertise and what you'd like to learn in exchange.</p>
+                        </div>
+                        <form id="formPostSwap">
+                            <div class="form-group">
+                                <label class="form-label" for="postOffer">I can teach / offer...</label>
+                                <div class="input-container">
+                                    <i data-lucide="award" class="input-icon"></i>
+                                    <input class="input-control" type="text" id="postOffer" placeholder="e.g. advanced React, piano basics, cooking" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="postWant">I want to learn / need...</label>
+                                <div class="input-container">
+                                    <i data-lucide="graduation-cap" class="input-icon"></i>
+                                    <input class="input-control" type="text" id="postWant" placeholder="e.g. French grammar, Figma auto-layouts, SQL databases" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="postCategory">Topic Category</label>
+                                <div class="select-container">
+                                    <i data-lucide="tag" class="input-icon"></i>
+                                    <select class="form-select" id="postCategory" required>
+                                        <option value="tech">Development & IT</option>
+                                        <option value="design">Design & Creative</option>
+                                        <option value="languages">Languages</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                    <i data-lucide="chevron-down" class="select-arrow"></i>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-full" style="margin-top: 1rem;">Post Swap Request</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- TAB: MY REQUESTS -->
+                <div class="tab-panel" id="tab-myswaps" style="display: none;">
+                    <div class="section-title" style="margin-bottom: 2.5rem; text-align: left;">
+                        <h2>Your Active Requests</h2>
+                        <p>Manage swap offers you have created in the network.</p>
+                    </div>
+                    <div class="swaps-container" id="mySwapsGrid">
+                        <!-- Dynamic user listings injected by app.js -->
+                    </div>
+                </div>
+
+                <!-- TAB: PROFILE SETTINGS -->
+                <div class="tab-panel" id="tab-profile" style="display: none;">
+                    <div class="profile-card glass">
+                        <div class="section-title" style="margin-bottom: 2rem; text-align: left;">
+                            <h2 style="font-size: 1.8rem;">Profile Settings</h2>
+                            <p>Update your public bio and select a custom avatar palette.</p>
+                        </div>
+                        <form id="formUpdateProfile">
+                            <div class="profile-avatar-select">
+                                <div class="profile-avatar-preview" id="profileAvatarPreview">R</div>
+                                <div style="flex: 1;">
+                                    <label class="form-label" style="margin-bottom: 0.6rem;">Choose Theme Colors</label>
+                                    <div class="avatar-opt-grid">
+                                        <div class="avatar-opt" style="background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);" data-bg="linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%)"></div>
+                                        <div class="avatar-opt" style="background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);" data-bg="linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%)"></div>
+                                        <div class="avatar-opt" style="background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);" data-bg="linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%)"></div>
+                                        <div class="avatar-opt" style="background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);" data-bg="linear-gradient(135deg, #f6d365 0%, #fda085 100%)"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="profileName">Display Name</label>
+                                <div class="input-container">
+                                    <i data-lucide="user" class="input-icon"></i>
+                                    <input class="input-control" type="text" id="profileName" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="profileBio">Bio / Headline</label>
+                                <div class="input-container">
+                                    <i data-lucide="book-open" class="input-icon"></i>
+                                    <input class="input-control" type="text" id="profileBio" placeholder="e.g. Software engineer passionate about UI and languages.">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-full" style="margin-top: 1rem;">Save Profile Settings</button>
+                        </form>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- MESSAGING SIMULATOR WIDGET -->
+    <div class="chat-widget glass" id="chatWidget">
+        <div class="chat-header">
+            <div class="chat-header-user">
+                <div class="swap-avatar" id="chatUserAvatar" style="width: 32px; height: 32px; font-size: 0.85rem;">S</div>
+                <div>
+                    <div id="chatUserName" style="font-weight: 700; font-size: 0.9rem;">Sarah Jenkins</div>
+                    <div style="display: flex; align-items: center; gap: 4px; font-size: 0.75rem; color: var(--text-muted);">
+                        <div class="chat-status"></div> Active Now
+                    </div>
+                </div>
+            </div>
+            <button class="modal-close" id="chatWidgetClose" style="width: 28px; height: 28px;">
+                <i data-lucide="x" style="width: 14px; height: 14px;"></i>
+            </button>
+        </div>
+        <div class="chat-body" id="chatBody">
+            <!-- Simulated messages injected by app.js -->
+        </div>
+        <!-- Typing indicator -->
+        <div class="chat-typing" id="chatTypingIndicator">
+            <div class="typing-dot"></div>
+            <div class="typing-dot"></div>
+            <div class="typing-dot"></div>
+        </div>
+        <form class="chat-footer" id="chatInputForm">
+            <input type="text" id="chatInputText" placeholder="Type a message to schedule the swap..." autocomplete="off">
+            <button type="submit" class="btn btn-primary btn-icon" style="border-radius: 10px;">
+                <i data-lucide="send" style="width: 16px; height: 16px;"></i>
+            </button>
+        </form>
+    </div>
+
+    <!-- App Footer -->
+    <footer>
+        <div class="footer-brand">
+            <svg class="brand-logo-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display: inline-block; vertical-align: middle; margin-right: 4px;">
+                <path d="M17 6H3a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2z"></path>
+                <path d="M23 9l-4 3 4 3V9z"></path>
+            </svg>
+            <span>SkillSwap</span>
+        </div>
+        <p>&copy; 2026 SkillSwap. Trademark of <a href="#">Rithvik Gowda</a>. All rights reserved.</p>
+        <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.5rem;">Fully Frontend Standalone Platform. Local Storage Engine Enabled.</p>
+    </footer>
+
+    <!-- Libraries via CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="app.js"></script>
+</body>
+</html>
